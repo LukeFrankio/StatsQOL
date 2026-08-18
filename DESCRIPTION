@@ -1,0 +1,35 @@
+Package: statsQOL
+Title: Quality-of-Life Statistical Helpers for R
+Version: 0.1.0
+Authors@R: c(
+    person("Author", "Name", email = "author@example.com", role = c("aut", "cre")))
+Description: Provides convenience functions for common descriptive and
+    separative statistics, including coefficient of variation, standard
+    error, geometric/harmonic means, modal values, and flexible nth-tile
+    quantile wrappers.
+License: MIT + file LICENSE
+URL: https://github.com/author/statsQOL
+BugReports: https://github.com/author/statsQOL/issues
+Imports:
+    checkmate,
+    Rcpp (>= 1.0.0),
+    stats
+Suggests:
+    bench,
+    checkmate,
+    covr,
+    fuzzr,
+    goodpractice,
+    hedgehog,
+    lintr,
+    mutator,
+    quickcheck,
+    RcppDeepState,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+Encoding: UTF-8
+Language: en-GB
+LinkingTo:
+    Rcpp
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.0.0

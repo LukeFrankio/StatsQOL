@@ -1,0 +1,18 @@
+warnings_are_errors: false
+language: r
+sudo: required
+
+r_packages:
+  - RInside
+  - devtools
+
+after_success:
+  - Rscript -e 'devtools::install();devtools::test()'
+
+r_check_args: '--as-cran --use-valgrind'
+
+apt_packages:
+  - valgrind
+
+env:
+  - VALGRIND_OPTS='--leak-check=full --track-origins=yes'

@@ -1,0 +1,5 @@
+# Ensure the compiler toolchain is found via the no-space junction.
+# Without this, covr and R CMD check fail on Windows paths with spaces.
+RTOOLS_PATH = D:/rtools45
+CXX = $(RTOOLS_PATH)/mingw64/bin/g++.exe
+CC  = $(RTOOLS_PATH)/mingw64/bin/gcc.exe

@@ -1,0 +1,1 @@
+res <- readRDS(commandArgs(TRUE)[1]); mutants <- res[["package_mutants"]]; survived <- Filter(function(m) m[["status"]] == "SURVIVED", mutants); cat("Total survived:", length(survived), "\n"); for(nm in names(survived)) { m <- survived[[nm]]; cat(nm, "|", m[["mutation_info"]], "\n") }

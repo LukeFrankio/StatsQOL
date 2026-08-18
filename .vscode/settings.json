@@ -1,0 +1,66 @@
+{
+  // ── R Extension (REditorSupport.r) ─────────────────────────────────────────
+  "r.lsp.enabled": true,
+  "r.lsp.diagnostics": true,
+  "r.lsp.debug": false,
+  "r.lsp.path": "",
+  "r.lsp.args": [],
+  // r.rpath.windows: used by the extension for workspace-level features
+  // (function list, code completion, object browser, etc.)
+  "r.rpath.windows": "D:\\Installed Programs\\R-4.6.1\\bin\\R.exe",
+  // r.rterm.windows: used to launch interactive R terminals
+  "r.rterm.windows": "D:\\Installed Programs\\R-4.6.1\\bin\\x64\\Rterm.exe",
+  "r.rterm.mac": "",
+  "r.rterm.linux": "",
+  "r.session.levelOfObjectDetail": "Detailed",
+  "r.plot.useHttpgd": true,
+  "r.bracketedPaste": true,
+  "r.alwaysUseActiveTerminal": true,
+
+  // ── Rtools45 on PATH so Rcpp compilation works ──────────────────────────────
+  "terminal.integrated.env.windows": {
+    "PATH": "D:\\rtools45\\usr\\bin;D:\\rtools45\\mingw64\\bin;${env:PATH}",
+    "RTOOLS45_HOME": "D:\\rtools45"
+  },
+
+  // ── Coverage Gutters (ryanluker.vscode-coverage-gutters) ───────────────────
+  // covr::to_cobertura() writes coverage.xml; lcov.info is for LCOV format.
+  "coverage-gutters.coverageFileNames": [
+    "coverage.xml",
+    "lcov.info",
+    "coverage/lcov.info"
+  ],
+  "coverage-gutters.showLineCoverage": true,
+  "coverage-gutters.showRulerCoverage": true,
+  "coverage-gutters.showGutterCoverage": true,
+  "coverage-gutters.remotePathResolve": [],
+
+  "[r]": {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "REditorSupport.r",
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true,
+    "editor.rulers": [80],
+    "editor.trimAutoWhitespace": true,
+    "editor.wordWrap": "off"
+  },
+  // ── Editor ──────────────────────────────────────────────────────────────────
+  "editor.snippetSuggestions": "top",
+  "files.associations": {
+    "*.R": "r",
+    "*.Rmd": "rmd",
+    "*.Rproj": "r"
+  },
+  "files.exclude": {
+    "**/.Rproj.user": true,
+    "**/src/*.o": true,
+    "**/src/*.so": true,
+    "**/src/*.dll": true,
+    "**/src/RcppExports.cpp": true
+  },
+  "search.exclude": {
+    "**/*.Rcheck": true,
+    "**/inst/fuzzing/DeepState_*": true,
+    "**/inst/mutation/results": true
+  }
+}

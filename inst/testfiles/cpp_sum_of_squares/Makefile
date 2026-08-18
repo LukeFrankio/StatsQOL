@@ -1,0 +1,8 @@
+R_HOME= /usr/share/R
+COMMON_FLAGS = /mnt/d/DEV/R/StatsQOL/inst/testfiles/cpp_sum_of_squares/cpp_sum_of_squares_DeepState_TestHarness.o -I/usr/local/lib/R/site-library/RcppDeepState/include -I${HOME}/.RcppDeepState/deepstate-master/build -I${HOME}/.RcppDeepState/deepstate-master/src/include -L/usr/local/lib/R/site-library/RInside/lib -Wl,-rpath=/usr/local/lib/R/site-library/RInside/lib -L${R_HOME}/lib -Wl,-rpath=${R_HOME}/lib -L${HOME}/.RcppDeepState/deepstate-master/build -Wl,-rpath=${HOME}/.RcppDeepState/deepstate-master/build -lR -lRInside -ldeepstate
+
+/mnt/d/DEV/R/StatsQOL/inst/testfiles/cpp_sum_of_squares/cpp_sum_of_squares_DeepState_TestHarness : /mnt/d/DEV/R/StatsQOL/inst/testfiles/cpp_sum_of_squares/cpp_sum_of_squares_DeepState_TestHarness.o
+	clang++ -g -o /mnt/d/DEV/R/StatsQOL/inst/testfiles/cpp_sum_of_squares/cpp_sum_of_squares_DeepState_TestHarness ${COMMON_FLAGS} -I${R_HOME}/include -I/usr/local/lib/R/site-library/Rcpp/include -I/usr/local/lib/R/site-library/RcppArmadillo/include -I${HOME}/.RcppDeepState/deepstate-master/src/include /mnt/d/DEV/R/StatsQOL/src/*.cpp
+
+/mnt/d/DEV/R/StatsQOL/inst/testfiles/cpp_sum_of_squares/cpp_sum_of_squares_DeepState_TestHarness.o : /mnt/d/DEV/R/StatsQOL/inst/testfiles/cpp_sum_of_squares/cpp_sum_of_squares_DeepState_TestHarness.cpp
+	clang++ -g -I${R_HOME}/include -I/usr/local/lib/R/site-library/Rcpp/include -I/usr/local/lib/R/site-library/RcppArmadillo/include -I/usr/local/lib/R/site-library/RInside/include -I/usr/local/lib/R/site-library/RcppDeepState/include /mnt/d/DEV/R/StatsQOL/inst/testfiles/cpp_sum_of_squares/cpp_sum_of_squares_DeepState_TestHarness.cpp -o /mnt/d/DEV/R/StatsQOL/inst/testfiles/cpp_sum_of_squares/cpp_sum_of_squares_DeepState_TestHarness.o -c

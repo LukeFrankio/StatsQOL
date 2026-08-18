@@ -1,0 +1,16 @@
+# C++ Sanitizer Makeflags for statsQOL
+#
+# Usage (temporary — do NOT commit as Makevars):
+#   Copy this file to ~/.R/Makevars.win before running:
+#       R CMD INSTALL --preclean .
+#       devtools::test()
+#   Then remove ~/.R/Makevars.win to restore normal builds.
+#
+# ASan+UBSan via clang++ (available in PATH via rtools45):
+CXX     = clang++
+CXX17   = clang++
+CXXFLAGS = -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer
+LDFLAGS  = -fsanitize=address,undefined
+# Suppress ASAN leak detection (not meaningful inside R's allocator)
+# Set before running: $env:ASAN_OPTIONS = "detect_leaks=0:halt_on_error=0"
+# Set before running: $env:UBSAN_OPTIONS = "print_stacktrace=1"

@@ -1,0 +1,9 @@
+# cppcheck configuration for statsQOL
+# Run: cppcheck --project=inst/cppcheck/cppcheck.cfg
+[src/statsQOL.cpp]
+--std=c++17
+--enable=all
+--suppress=missingIncludeSystem
+--suppress=unusedFunction
+--suppress=passedByValue
+--error-exitcode=1

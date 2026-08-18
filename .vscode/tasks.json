@@ -1,0 +1,225 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+
+    // ─── Core build ────────────────────────────────────────────────────────
+    {
+      "label": "R: Document Package",
+      "type": "process",
+      "command": "D:\\Installed Programs\\R-4.6.1\\bin\\Rscript.exe",
+      "args": ["-e", "devtools::document()"],
+      "options": { "cwd": "${workspaceFolder}", "env": { "PATH": "D:\\rtools45\\usr\\bin;D:\\rtools45\\mingw64\\bin;${env:PATH}", "RTOOLS45_HOME": "D:\\rtools45" } },
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "R: Compile Rcpp Attributes",
+      "detail": "Run after editing C++ files — regenerates RcppExports.R",
+      "type": "process",
+      "command": "D:\\Installed Programs\\R-4.6.1\\bin\\Rscript.exe",
+      "args": ["-e", "Rcpp::compileAttributes(); message('Rcpp attributes compiled')"],
+      "options": { "cwd": "${workspaceFolder}", "env": { "PATH": "D:\\rtools45\\usr\\bin;D:\\rtools45\\mingw64\\bin;${env:PATH}", "RTOOLS45_HOME": "D:\\rtools45" } },
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared", "clear": false },
+      "problemMatcher": []
+    },
+    {
+      "label": "R: Install Package",
+      "detail": "Makes the package available in external R sessions",
+      "type": "process",
+      "command": "D:\\Installed Programs\\R-4.6.1\\bin\\Rscript.exe",
+      "args": ["-e", "devtools::install(quiet = FALSE)"],
+      "options": { "cwd": "${workspaceFolder}", "env": { "PATH": "D:\\rtools45\\usr\\bin;D:\\rtools45\\mingw64\\bin;${env:PATH}", "RTOOLS45_HOME": "D:\\rtools45" } },
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "R: Format Code (styler)",
+      "detail": "Auto-format R sources to tidyverse style",
+      "type": "process",
+      "command": "D:\\Installed Programs\\R-4.6.1\\bin\\Rscript.exe",
+      "args": ["-e", "styler::style_pkg(); message('Formatting complete')"],
+      "options": { "cwd": "${workspaceFolder}", "env": { "PATH": "D:\\rtools45\\usr\\bin;D:\\rtools45\\mingw64\\bin;${env:PATH}" } },
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared", "clear": false },
+      "problemMatcher": []
+    },
+
+    // ─── Testing ───────────────────────────────────────────────────────────
+    {
+      "label": "R: Test Package",
+      "type": "process",
+      "command": "D:\\Installed Programs\\R-4.6.1\\bin\\Rscript.exe",
+      "args": ["-e", "devtools::test()"],
+      "options": { "cwd": "${workspaceFolder}", "env": { "PATH": "D:\\rtools45\\usr\\bin;D:\\rtools45\\mingw64\\bin;${env:PATH}", "RTOOLS45_HOME": "D:\\rtools45" } },
+      "group": { "kind": "test", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "R: Check Package",
+      "type": "process",
+      "command": "D:\\Installed Programs\\R-4.6.1\\bin\\Rscript.exe",
+      "args": ["-e", "devtools::check()"],
+      "options": { "cwd": "${workspaceFolder}", "env": { "PATH": "D:\\rtools45\\usr\\bin;D:\\rtools45\\mingw64\\bin;${env:PATH}", "RTOOLS45_HOME": "D:\\rtools45" } },
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "R: Run Fuzzr Tests",
+      "type": "process",
+      "command": "D:\\Installed Programs\\R-4.6.1\\bin\\Rscript.exe",
+      "args": ["-e", "devtools::test(filter='fuzzr')"],
+      "options": { "cwd": "${workspaceFolder}", "env": { "PATH": "D:\\rtools45\\usr\\bin;D:\\rtools45\\mingw64\\bin;${env:PATH}", "RTOOLS45_HOME": "D:\\rtools45" } },
+      "group": "test",
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+
+    // ─── Coverage ──────────────────────────────────────────────────────────
+    {
+      "label": "R: Coverage Report",
+      "detail": "Writes coverage.xml + lcov.info for Coverage Gutters",
+      "type": "process",
+      "command": "D:\\R461\\bin\\Rscript.exe",
+      "args": ["inst/coverage/generate_coverage.R"],
+      "options": { "cwd": "${workspaceFolder}", "env": { "PATH": "D:\\rtools45\\x86_64-w64-mingw32.static.posix\\bin;D:\\rtools45\\mingw64\\bin;D:\\rtools45\\usr\\bin;${env:PATH}", "RTOOLS45_HOME": "D:\\rtools45" } },
+      "group": "test",
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": []
+    },
+
+    // ─── Static analysis ───────────────────────────────────────────────────
+    {
+      "label": "R: Lint Package (lintr)",
+      "type": "process",
+      "command": "D:\\Installed Programs\\R-4.6.1\\bin\\Rscript.exe",
+      "args": ["-e", "lintr::lint_package()"],
+      "options": { "cwd": "${workspaceFolder}", "env": { "PATH": "D:\\rtools45\\usr\\bin;D:\\rtools45\\mingw64\\bin;${env:PATH}" } },
+      "group": "test",
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "R: Good Practice Check",
+      "type": "process",
+      "command": "D:\\Installed Programs\\R-4.6.1\\bin\\Rscript.exe",
+      "args": ["-e", "goodpractice::gp()"],
+      "options": { "cwd": "${workspaceFolder}", "env": { "PATH": "D:\\rtools45\\usr\\bin;D:\\rtools45\\mingw64\\bin;${env:PATH}" } },
+      "group": "test",
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "R: Spell Check",
+      "detail": "spelling::spell_check_package() — checks Rd documentation",
+      "type": "process",
+      "command": "D:\\Installed Programs\\R-4.6.1\\bin\\Rscript.exe",
+      "args": ["-e", "r<-spelling::spell_check_package();if(nrow(r)==0)cat('No spelling errors\n')else{cat(nrow(r),'issue(s):\n');print(r)}"],
+      "options": { "cwd": "${workspaceFolder}", "env": { "PATH": "D:\\rtools45\\usr\\bin;D:\\rtools45\\mingw64\\bin;${env:PATH}" } },
+      "group": "test",
+      "presentation": { "reveal": "always", "panel": "shared", "clear": false },
+      "problemMatcher": []
+    },
+    {
+      "label": "C++: Static Analysis (cppcheck)",
+      "detail": "Requires cppcheck: winget install Cppcheck.Cppcheck",
+      "type": "shell",
+      "command": "cppcheck",
+      "args": ["--std=c++17", "--enable=all", "--suppress=missingIncludeSystem", "--suppress=unusedFunction", "--error-exitcode=1", "src/statsQOL.cpp"],
+      "options": { "cwd": "${workspaceFolder}", "env": { "PATH": "C:\\Program Files\\Cppcheck;${env:PATH}" } },
+      "group": "test",
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": { "owner": "cppcheck", "pattern": { "regexp": "^\\[(.*):(\\d+)\\]: \\((.*)\\) (.*)$", "file": 1, "line": 2, "severity": 3, "message": 4 } }
+    },
+    {
+      "label": "C++: Static Analysis (clang-tidy)",
+      "detail": "Requires clang-tidy in PATH (installed with LLVM)",
+      "type": "shell",
+      "command": "clang-tidy",
+      "args": ["src/statsQOL.cpp", "--", "-std=c++17", "-ID:/Installed Programs/R-4.6.1/include", "-ID:/Installed Programs/R-4.6.1/library/Rcpp/include"],
+      "options": { "cwd": "${workspaceFolder}", "env": { "PATH": "D:\\Installed Programs\\clang-llvm\\bin;${env:PATH}" } },
+      "group": "test",
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": "$gcc"
+    },
+
+    // ─── Documentation & website ───────────────────────────────────────────
+    {
+      "label": "R: Build Documentation Site (pkgdown)",
+      "detail": "pkgdown::build_site() — generates HTML documentation website",
+      "type": "process",
+      "command": "D:\\Installed Programs\\R-4.6.1\\bin\\Rscript.exe",
+      "args": ["-e", "pkgdown::build_site(preview = TRUE)"],
+      "options": { "cwd": "${workspaceFolder}", "env": { "PATH": "D:\\rtools45\\usr\\bin;D:\\rtools45\\mingw64\\bin;${env:PATH}", "RTOOLS45_HOME": "D:\\rtools45" } },
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+
+    // ─── Performance & mutation ────────────────────────────────────────────
+    {
+      "label": "R: Run Benchmarks (bench)",
+      "type": "process",
+      "command": "D:\\Installed Programs\\R-4.6.1\\bin\\Rscript.exe",
+      "args": ["inst/performance/bench_tests.R"],
+      "options": { "cwd": "${workspaceFolder}", "env": { "PATH": "D:\\rtools45\\usr\\bin;D:\\rtools45\\mingw64\\bin;${env:PATH}", "RTOOLS45_HOME": "D:\\rtools45" } },
+      "group": "test",
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "R: Run Mutation Tests",
+      "type": "process",
+      "command": "D:\\Installed Programs\\R-4.6.1\\bin\\Rscript.exe",
+      "args": ["inst/mutation/run_mutations.R"],
+      "options": { "cwd": "${workspaceFolder}", "env": { "PATH": "D:\\rtools45\\usr\\bin;D:\\rtools45\\mingw64\\bin;${env:PATH}", "RTOOLS45_HOME": "D:\\rtools45" } },
+      "group": "test",
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "R: Run Fuzz Tests (WSL)",
+      "detail": "DeepState harness via WSL where POSIX headers are available",
+      "type": "shell",
+      "command": "wsl",
+      "args": ["--user", "root", "bash", "/mnt/d/DEV/R/StatsQOL/inst/fuzzing/run_fuzz_wsl.sh"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": "test",
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+
+    // ─── Compound: quick audit ─────────────────────────────────────────────
+    {
+      "label": "\uD83D\uDD37 Quick Audit",
+      "detail": "Format \u2192 Lint \u2192 Test  (~1 min)",
+      "dependsOrder": "sequence",
+      "dependsOn": ["R: Format Code (styler)", "R: Lint Package (lintr)", "R: Test Package"],
+      "presentation": { "reveal": "always", "panel": "shared", "clear": false },
+      "problemMatcher": []
+    },
+
+    // ─── Compound: full quality audit ─────────────────────────────────────
+    {
+      "label": "\uD83D\uDD37 Full Quality Audit",
+      "detail": "Document \u2192 Format \u2192 Lint \u2192 Spell \u2192 Check \u2192 Test \u2192 Coverage \u2192 cppcheck",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "R: Document Package",
+        "R: Format Code (styler)",
+        "R: Lint Package (lintr)",
+        "R: Spell Check",
+        "R: Check Package",
+        "R: Test Package",
+        "R: Coverage Report",
+        "C++: Static Analysis (cppcheck)"
+      ],
+      "presentation": { "reveal": "always", "panel": "shared", "clear": false },
+      "problemMatcher": []
+    }
+  ]
+}

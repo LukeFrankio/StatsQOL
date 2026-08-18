@@ -1,0 +1,53 @@
+{
+  "$schema": "https://raw.githubusercontent.com/yamadashy/repomix/main/repomix.config.schema.json",
+  "output": {
+    "filePath": "repomix-output.xml",
+    "style": "xml",
+    "removeComments": false,
+    "removeEmptyLines": true,
+    "showLineNumbers": false,
+    "topFilesLength": 5
+  },
+  "include": [
+    "R/**",
+    "src/**",
+    "tests/**",
+    "inst/**",
+    "DESCRIPTION",
+    "NAMESPACE",
+    "NEWS.md",
+    "README.md",
+    "LICENSE",
+    ".lintr"
+  ],
+  "ignore": {
+    "useGitignore": true,
+    "useDefaultPatterns": true,
+    "customPatterns": [
+      "lib/**",
+      "man/**",
+      "**/*.min.*",
+      "**/*.map",
+      "**/*.js",
+      "**/*.css",
+      "**/*.scss",
+      "lcov.info",
+      "coverage.xml",
+      "*.html",
+      "inst/testfiles/**",
+      "inst/mutation/results/**",
+      "inst/mutation/mutants/**",
+      "inst/fuzzing/*_output/**",
+      "inst/fuzzing/*_build/**",
+      "inst/fuzzing/DeepState_*",
+      "src/*.o",
+      "src/*.so",
+      "src/*.dll",
+      "src/RcppExports.cpp",
+      "inst/include/statsQOL_RcppExports.h"
+    ]
+  },
+  "security": {
+    "enableSecurityCheck": true
+  }
+}
