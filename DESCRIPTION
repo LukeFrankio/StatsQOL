@@ -12,11 +12,12 @@ URL: https://github.com/author/statsQOL
 BugReports: https://github.com/author/statsQOL/issues
 Imports:
     checkmate,
+    graphics,
     Rcpp (>= 1.0.0),
-    stats
+    stats,
+    utils
 Suggests:
     bench,
-    checkmate,
     covr,
     fuzzr,
     goodpractice,

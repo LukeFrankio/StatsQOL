@@ -10,7 +10,7 @@ library(fuzzr)
 
 # Helper: run fuzz_function and return count of unexpected errors
 n_unexpected <- function(fun, arg_name, expected_pattern) {
-  res <- fuzz_function(fun, arg_name)
+  res <- suppressWarnings(fuzz_function(fun, arg_name))
   errs <- vapply(res, function(x) {
     e <- x[["test_result"]][["errors"]]
     if (is.null(e)) "" else e
@@ -53,7 +53,7 @@ test_that("amplitude() handles all fuzzr input types — only expected errors", 
 
 test_that("stat_mode() handles all fuzzr input types without unexpected crash", {
   # stat_mode accepts any atomic type so no errors expected for valid inputs
-  res <- fuzz_function(stat_mode, "x")
+  res <- suppressWarnings(fuzz_function(stat_mode, "x"))
   n_errs <- sum(vapply(
     res, function(x) !is.null(x[["test_result"]][["errors"]]),
     logical(1)

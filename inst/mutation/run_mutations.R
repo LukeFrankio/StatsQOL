@@ -30,7 +30,9 @@ target_functions <- c(
   "gmean",
   "hmean",
   "stat_mode",
-  "nth_tile"
+  "nth_tile",
+  "simple_linear_regression",
+  "multiple_linear_regression"
 )
 
 message("=== statsQOL mutation testing ===")
@@ -49,6 +51,8 @@ results <- mutator::mutate_package(
     "RcppExports.R", "statsQOL-package.R",
     "adaptive_dispatch.R"
   ) # equivalent mutants — see R/adaptive_dispatch.R
+  # Note: shared helpers (.reg_*) in simple_linear_regression.R are covered
+  # indirectly through both SLR and MLR tests; no separate exclusion needed.
 )
 
 # Print a compact summary table
